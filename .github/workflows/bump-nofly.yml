@@ -1,0 +1,37 @@
+name: bump-nofly
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+      - name: Open a pull request when npm serves a newer NoFly
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest="$(npm view @nofly/agent version)"
+          current="$(sed -n "s/.*NOFLY_VERSION = '\([0-9.]*\)'.*/\1/p" scripts/nofly-mcp.mjs)"
+          if [ "$latest" = "$current" ]; then echo "already pinned to $current"; exit 0; fi
+          branch="bump-nofly-$latest"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then echo "$branch already exists"; exit 0; fi
+          node scripts/set-version.mjs "$latest"
+          node scripts/build.mjs
+          npx -y "@nofly/agent@$latest" check .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git commit -am "Pin NoFly $latest"
+          git push origin "$branch"
+          gh pr create --head "$branch" --title "Pin NoFly $latest" --body "npm now serves @nofly/agent $latest. This moves every pin in the repo from $current to $latest. Read the release notes before merging: https://github.com/nofly-org/agent/releases"

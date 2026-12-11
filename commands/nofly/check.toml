@@ -1,0 +1,44 @@
+description = "Run NoFly on this repo's AI agent files and fix what it flags"
+prompt = '''
+Run `nofly check {{args}} --json` from the repo root. Use `npx -y @nofly/agent@0.3.52` in place of `nofly` when `nofly --version` fails. With no arguments it checks every agent file in the repo.
+
+Then follow the "check-agent-changes" steps below:
+
+1. Report BLOCK and FLAG findings grouped by file, with line numbers and NoFly's remediation text.
+2. Propose a fix for each one, and apply the edits once the user agrees.
+3. Run the check again and report what is left.
+
+If everything is clean, say so in one line and list how many files were checked.
+
+## check-agent-changes
+
+Call NoFly as `nofly` when `nofly --version` works. Otherwise use `npx -y @nofly/agent@0.3.52` in its place.
+
+## Run it
+
+Pick the scope that matches the request:
+
+- `nofly check --staged`: only staged files. Use it right before a commit.
+- `nofly check --changed`: everything changed against HEAD.
+- `nofly check`: every agent file in the repo.
+
+Add `--json` when you need to read the results field by field. Each entry in `results` has `path`, `decision` (ALLOW, FLAG or BLOCK) and `findings`. Each finding has `severity`, `title`, `line` and `remediationText`. Exit code 0 means clean and 1 means something is blocked.
+
+## Fix what it flags
+
+Show the user the BLOCK and FLAG findings first, grouped by file. Propose the fix, and make the edit once they agree.
+
+- **Unpinned package in an MCP server.** Pin it to an exact version. Get the current version with `npm view <package> version` or `pip index versions <package>`, then run the check again to confirm that version has no advisory.
+- **Known-malicious package.** Remove the server. Tell the user to check every machine that started it: rotate the credentials it could reach and look for persistence.
+- **Package that shipped malicious releases.** Pin to a version released before or after the bad window, and confirm with the check.
+- **Deprecated server.** Switch to the maintained replacement named in the deprecation notice.
+- **Pipe-to-shell installer** (a downloaded script piped into a shell). Replace it with a package-manager install at a pinned version, or a download that verifies a published checksum.
+- **Secret in a config or rules file.** Replace it with an environment-variable reference. Tell the user to rotate the key: removing it from the file does not remove it from git history.
+- **Over-broad tool grant** (`Bash` with no pattern, or a wildcard interpreter). Narrow it to the commands the task needs. The `harden-agent-permissions` skill covers this.
+
+Run the check again after the edits. Stop when it is clean, or when every remaining flag has a stated reason the user accepts.
+
+## Keep it on
+
+If the user wants this on every commit, offer `nofly install-precommit`. It adds a git pre-commit hook that runs `nofly check --staged` and never replaces an existing hook. Ask before running it, because it writes to `.git/hooks`.
+'''

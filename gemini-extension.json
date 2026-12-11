@@ -1,0 +1,12 @@
+{
+  "name": "nofly",
+  "version": "0.1.0",
+  "description": "Vet MCP servers, skills and models before they run, and check agent config changes, using the open-source NoFly CLI.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "nofly": {
+      "command": "node",
+      "args": ["${extensionPath}${/}scripts${/}nofly-mcp.mjs"]
+    }
+  }
+}
