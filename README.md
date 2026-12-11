@@ -106,7 +106,7 @@ node scripts/build.mjs
 
 ## Contributing
 
-Issues and pull requests are welcome. Please run `node scripts/build.mjs --check` and `npx -y @nofly/agent@0.3.52 check .` before you open one.
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the repository layout, version updates and local testing. Please run `node scripts/build.mjs --check` and `npx -y @nofly/agent@0.3.52 check .` before you open one.
 
 Report security issues privately through [GitHub security advisories](https://github.com/nofly-org/skills/security/advisories/new) or to hello@nofly.ai.
 
