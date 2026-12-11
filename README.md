@@ -95,7 +95,7 @@ We searched public GitHub for MCP configs and found servers that run packages wh
 
 ## Versions
 
-Every skill, command and the MCP launcher pin the same NoFly release, so the plugin behaves the same on every machine. A weekly workflow opens a pull request when npm serves a newer `@nofly/agent`. To move the pin by hand:
+Every skill, command and the MCP launcher pin the same NoFly release, so the plugin behaves the same on every machine. When npm serves a newer `@nofly/agent`, a weekly workflow pushes a branch with the new pin and opens an issue that links to it. To move the pin by hand:
 
 ```
 node scripts/set-version.mjs 0.3.53

@@ -7,7 +7,7 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
+  issues: write
 
 jobs:
   bump:
@@ -17,9 +17,10 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 22
-      - name: Open a pull request when npm serves a newer NoFly
+      - name: Push a branch and open an issue when npm serves a newer NoFly
         env:
           GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
           latest="$(npm view @nofly/agent version)"
           current="$(sed -n "s/.*NOFLY_VERSION = '\([0-9.]*\)'.*/\1/p" scripts/nofly-mcp.mjs)"
@@ -34,4 +35,8 @@ jobs:
           git checkout -b "$branch"
           git commit -am "Pin NoFly $latest"
           git push origin "$branch"
-          gh pr create --head "$branch" --title "Pin NoFly $latest" --body "npm now serves @nofly/agent $latest. This moves every pin in the repo from $current to $latest. Read the release notes before merging: https://github.com/nofly-org/agent/releases"
+          gh issue create --repo "$REPO" --title "Pin NoFly $latest" --body "npm now serves @nofly/agent $latest. Branch \`$branch\` moves every pin from $current to $latest, and NoFly $latest checks the repo clean.
+
+          Open the pull request: https://github.com/$REPO/compare/main...$branch?expand=1
+
+          Release notes: https://github.com/nofly-org/agent/releases"
