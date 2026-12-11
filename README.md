@@ -91,7 +91,7 @@ Before you vet something by hand, look it up on the [NoFly List](https://app.nof
 
 ## Why these four
 
-We searched public GitHub for MCP configs and found servers that run packages which shipped malware, servers that start whatever version npm serves that day, and API keys committed next to them. The write-up, data and scripts are in [nofly-org/mcp-config-study](https://github.com/nofly-org/mcp-config-study). These skills turn the fixes from that study into steps your agent can follow.
+We searched public GitHub for MCP configs and found servers that run packages which shipped malware, servers that start whatever version npm serves that day, and API keys committed next to them. The write-up, data and scripts are in [nofly-org/mcp-config-study](https://github.com/nofly-org/mcp-config-study). A second study, [nofly-org/agent-config-study](https://github.com/nofly-org/agent-config-study), found that nearly half of the personal Claude Code approval lists people commit let the agent run any code, and that 45.9% of skills that pre-approve tools pre-approve the whole shell. These skills turn the fixes from both studies into steps your agent can follow.
 
 ## Versions
 
