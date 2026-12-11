@@ -32,7 +32,7 @@ gemini extensions install https://github.com/nofly-org/skills
 npx skills add nofly-org/skills
 ```
 
-You can also copy the folders under [`skills/`](skills) into the folder your agent reads skills from, such as `~/.codex/skills/` or `.github/skills/`.
+This installs into the current project. Add `-g` to install for every project. You can also copy the folders under [`skills/`](skills) into the folder your agent reads skills from, such as `~/.codex/skills/` or `.github/skills/`.
 
 Requires Node.js 18 or newer. The skills use `nofly` if it is installed (`npm i -g @nofly/agent`), and `npx -y @nofly/agent@0.3.52` if it is not.
 
