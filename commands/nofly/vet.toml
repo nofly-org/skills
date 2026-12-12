@@ -10,7 +10,7 @@ Answer with a one-line verdict (install, install with changes, or don't install)
 
 Nothing new should run on this machine until NoFly has looked at it. NoFly's checks are static: it reads the files and asks npm, PyPI and OSV about the packages, and it never runs what it vets.
 
-Call NoFly as `nofly` when `nofly --version` works. Otherwise use `npx -y @nofly/agent@0.3.52` in its place. Exit code 0 means allowed, 1 means blocked.
+Call NoFly as `nofly` when `nofly --version` works. Otherwise use `npx -y @nofly/agent@0.3.62` in its place. Exit code 0 means allowed, 1 means blocked.
 
 ## MCP servers
 

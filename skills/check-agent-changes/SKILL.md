@@ -1,12 +1,12 @@
 ---
 name: check-agent-changes
 description: Run NoFly on changed AI agent files before a commit or pull request, then fix what it flags. Covers MCP configs, skills, slash commands, subagents, hooks, and rules files such as CLAUDE.md, AGENTS.md, .cursor/rules and copilot-instructions.md. Use when the user is about to commit or open a PR and the diff touches agent configuration, or asks whether the repo's agent setup is safe.
-allowed-tools: Read, Grep, Glob, Bash(nofly --version), Bash(nofly check:*), Bash(npx -y @nofly/agent@0.3.52 check:*), Bash(git status:*), Bash(git diff:*), Bash(npm view:*), Bash(pip index versions:*)
+allowed-tools: Read, Grep, Glob, Bash(nofly --version), Bash(nofly check:*), Bash(npx -y @nofly/agent@0.3.62 check:*), Bash(git status:*), Bash(git diff:*), Bash(npm view:*), Bash(pip index versions:*)
 ---
 
 # Check agent changes
 
-Call NoFly as `nofly` when `nofly --version` works. Otherwise use `npx -y @nofly/agent@0.3.52` in its place.
+Call NoFly as `nofly` when `nofly --version` works. Otherwise use `npx -y @nofly/agent@0.3.62` in its place.
 
 ## Run it
 

@@ -1,12 +1,12 @@
 ---
 name: pin-mcp-servers
 description: Pin every MCP server that an agent config starts through npx, uvx, bunx or pnpm dlx to an exact version that NoFly has checked. Use when the user asks to pin or lock MCP servers or make the agent setup reproducible, or when NoFly reports a server that auto-installs an unpinned package.
-allowed-tools: Read, Grep, Glob, Bash(nofly --version), Bash(nofly check:*), Bash(nofly mcps:*), Bash(npx -y @nofly/agent@0.3.52 check:*), Bash(npx -y @nofly/agent@0.3.52 mcps:*), Bash(npm view:*), Bash(pip index versions:*)
+allowed-tools: Read, Grep, Glob, Bash(nofly --version), Bash(nofly check:*), Bash(nofly mcps:*), Bash(npx -y @nofly/agent@0.3.62 check:*), Bash(npx -y @nofly/agent@0.3.62 mcps:*), Bash(npm view:*), Bash(pip index versions:*)
 ---
 
 # Pin MCP servers
 
-Call NoFly as `nofly` when `nofly --version` works. Otherwise use `npx -y @nofly/agent@0.3.52` in its place.
+Call NoFly as `nofly` when `nofly --version` works. Otherwise use `npx -y @nofly/agent@0.3.62` in its place.
 
 An unpinned `npx -y some-server` installs whatever the registry serves each time the agent starts. That is how a hijacked release reaches every machine within hours. Pinning stops that, but it also stops automatic fixes, so pin, then update on purpose.
 

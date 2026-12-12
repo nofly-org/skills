@@ -23,7 +23,7 @@ The check verifies that package pins agree with the launcher, that JSON is valid
 
 ## Move the NoFly pin
 
-Run `node scripts/set-version.mjs` with the desired published version in x.y.z format. The script updates the launcher constant and versioned package references throughout the supported text files. Then run the build and check commands above, and review the diff. The NoFly package pin is separate from the plugin's own release version.
+Run `node scripts/set-version.mjs` with the desired published version in x.y.z format. The script updates the launcher constant and versioned package references throughout the supported text files. Then run the build and check commands above, and review the diff. When the pin changes, the script also raises the patch version of the Claude plugin, the marketplace entry and the Gemini extension, so installed copies pick up the update.
 
 ## Try the local plugin
 

@@ -1,14 +1,14 @@
 ---
 name: vet-before-install
 description: Vet an MCP server, agent skill, Claude Code plugin or marketplace, or Hugging Face model with NoFly before it is installed, enabled or loaded. Use when the user asks to add, install, enable or try one of these, pastes an npx or uvx server command, a `claude mcp add` line or a marketplace repo, or asks whether one is safe.
-allowed-tools: Read, Grep, Glob, Bash(nofly --version), Bash(nofly add skill:*), Bash(nofly gate:*), Bash(nofly check:*), Bash(npx -y @nofly/agent@0.3.52 add skill:*), Bash(npx -y @nofly/agent@0.3.52 gate:*), Bash(npx -y @nofly/agent@0.3.52 check:*)
+allowed-tools: Read, Grep, Glob, Bash(nofly --version), Bash(nofly add skill:*), Bash(nofly gate:*), Bash(nofly check:*), Bash(npx -y @nofly/agent@0.3.62 add skill:*), Bash(npx -y @nofly/agent@0.3.62 gate:*), Bash(npx -y @nofly/agent@0.3.62 check:*)
 ---
 
 # Vet before install
 
 Nothing new should run on this machine until NoFly has looked at it. NoFly's checks are static: it reads the files and asks npm, PyPI and OSV about the packages, and it never runs what it vets.
 
-Call NoFly as `nofly` when `nofly --version` works. Otherwise use `npx -y @nofly/agent@0.3.52` in its place. Exit code 0 means allowed, 1 means blocked.
+Call NoFly as `nofly` when `nofly --version` works. Otherwise use `npx -y @nofly/agent@0.3.62` in its place. Exit code 0 means allowed, 1 means blocked.
 
 ## MCP servers
 

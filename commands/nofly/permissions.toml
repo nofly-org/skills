@@ -6,7 +6,7 @@ Report the risky rules first as a table: the rule, what it really allows, the pr
 
 ## harden-agent-permissions
 
-Call NoFly as `nofly` when `nofly --version` works. Otherwise use `npx -y @nofly/agent@0.3.52` in its place.
+Call NoFly as `nofly` when `nofly --version` works. Otherwise use `npx -y @nofly/agent@0.3.62` in its place.
 
 ## 1. Find the files
 

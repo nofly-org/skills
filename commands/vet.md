@@ -1,7 +1,7 @@
 ---
 description: Vet an MCP server, skill, plugin or model with NoFly before installing it
 argument-hint: "<mcp command | skill path or repo URL | plugin or marketplace repo | owner/model>"
-allowed-tools: Read, Grep, Glob, Bash(nofly --version), Bash(nofly add skill:*), Bash(nofly gate:*), Bash(nofly check:*), Bash(npx -y @nofly/agent@0.3.52 add skill:*), Bash(npx -y @nofly/agent@0.3.52 gate:*), Bash(npx -y @nofly/agent@0.3.52 check:*), Bash(git clone --depth 1:*)
+allowed-tools: Read, Grep, Glob, Bash(nofly --version), Bash(nofly add skill:*), Bash(nofly gate:*), Bash(nofly check:*), Bash(npx -y @nofly/agent@0.3.62 add skill:*), Bash(npx -y @nofly/agent@0.3.62 gate:*), Bash(npx -y @nofly/agent@0.3.62 check:*), Bash(git clone --depth 1:*)
 ---
 
 Vet this before anything from it is installed or run: $ARGUMENTS

@@ -1,9 +1,9 @@
 ---
 description: Find API keys and tokens in this repo and its git history, then plan the rotation
-allowed-tools: Read, Grep, Glob, Bash(nofly --version), Bash(nofly secrets:*), Bash(npx -y @nofly/agent@0.3.52 secrets:*), Bash(git ls-files:*), Bash(git log:*)
+allowed-tools: Read, Grep, Glob, Bash(nofly --version), Bash(nofly secrets:*), Bash(npx -y @nofly/agent@0.3.62 secrets:*), Bash(git ls-files:*), Bash(git log:*)
 ---
 
-Run `nofly secrets . --history $ARGUMENTS`. Use `npx -y @nofly/agent@0.3.52` in place of `nofly` when `nofly --version` fails.
+Run `nofly secrets . --history $ARGUMENTS`. Use `npx -y @nofly/agent@0.3.62` in place of `nofly` when `nofly --version` fails.
 
 Never print a secret value, not even partly. For each finding, give the file, the line or commit, and the kind of key.
 

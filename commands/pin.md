@@ -1,6 +1,6 @@
 ---
 description: Pin this repo's MCP servers to exact versions that NoFly has checked
-allowed-tools: Read, Grep, Glob, Bash(nofly --version), Bash(nofly check:*), Bash(nofly mcps:*), Bash(npx -y @nofly/agent@0.3.52 check:*), Bash(npx -y @nofly/agent@0.3.52 mcps:*), Bash(npm view:*), Bash(pip index versions:*)
+allowed-tools: Read, Grep, Glob, Bash(nofly --version), Bash(nofly check:*), Bash(nofly mcps:*), Bash(npx -y @nofly/agent@0.3.62 check:*), Bash(npx -y @nofly/agent@0.3.62 mcps:*), Bash(npm view:*), Bash(pip index versions:*)
 ---
 
 Follow the pin-mcp-servers skill for every MCP config in this repo. $ARGUMENTS

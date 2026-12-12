@@ -1,6 +1,6 @@
 {
   "name": "nofly",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Vet MCP servers, skills, plugins and models before they run, check agent config changes, tighten agent permissions and pin MCP servers, using the open-source NoFly CLI.",
   "author": {
     "name": "NoFly",

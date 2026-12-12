@@ -6,7 +6,7 @@ Show the planned version for each server and NoFly's verdict on it before you ed
 
 ## pin-mcp-servers
 
-Call NoFly as `nofly` when `nofly --version` works. Otherwise use `npx -y @nofly/agent@0.3.52` in its place.
+Call NoFly as `nofly` when `nofly --version` works. Otherwise use `npx -y @nofly/agent@0.3.62` in its place.
 
 An unpinned `npx -y some-server` installs whatever the registry serves each time the agent starts. That is how a hijacked release reaches every machine within hours. Pinning stops that, but it also stops automatic fixes, so pin, then update on purpose.
 

@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process';
 
-const NOFLY_VERSION = '0.3.52';
+const NOFLY_VERSION = '0.3.62';
 const args = ['-y', `@nofly/agent@${NOFLY_VERSION}`, 'mcp', 'serve'];
 const child = process.platform === 'win32'
   ? spawn(`npx ${args.join(' ')}`, { stdio: 'inherit', shell: true })

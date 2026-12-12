@@ -7,7 +7,7 @@
       "name": "nofly",
       "source": "./",
       "description": "Vet MCP servers, skills, plugins and models before they run, check agent config changes, tighten agent permissions and pin MCP servers.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": { "name": "NoFly", "email": "hello@nofly.ai" },
       "homepage": "https://github.com/nofly-org/skills",
       "license": "Apache-2.0",

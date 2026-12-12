@@ -34,7 +34,7 @@ npx skills add nofly-org/skills
 
 This installs into the current project. Add `-g` to install for every project. You can also copy the folders under [`skills/`](skills) into the folder your agent reads skills from, such as `~/.codex/skills/` or `.github/skills/`.
 
-Requires Node.js 18 or newer. The skills use `nofly` if it is installed (`npm i -g @nofly/agent`), and `npx -y @nofly/agent@0.3.52` if it is not.
+Requires Node.js 18 or newer. The skills use `nofly` if it is installed (`npm i -g @nofly/agent`), and `npx -y @nofly/agent@0.3.62` if it is not.
 
 ## What's inside
 
@@ -102,11 +102,11 @@ node scripts/set-version.mjs 0.3.53
 node scripts/build.mjs
 ```
 
-`build.mjs` regenerates the Gemini commands from the Claude commands and skills. `node scripts/build.mjs --check` fails if the pins, manifests or generated files disagree. CI runs it on every pull request.
+`set-version.mjs` also raises the plugin's patch version, so installed copies update. `build.mjs` regenerates the Gemini commands from the Claude commands and skills. `node scripts/build.mjs --check` fails if the pins, manifests or generated files disagree. CI runs it on every pull request.
 
 ## Contributing
 
-Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the repository layout, version updates and local testing. Please run `node scripts/build.mjs --check` and `npx -y @nofly/agent@0.3.52 check .` before you open one.
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the repository layout, version updates and local testing. Please run `node scripts/build.mjs --check` and `npx -y @nofly/agent@0.3.62 check .` before you open one.
 
 Report security issues privately through [GitHub security advisories](https://github.com/nofly-org/skills/security/advisories/new) or to hello@nofly.ai.
 

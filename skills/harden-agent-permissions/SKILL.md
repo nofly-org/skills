@@ -1,12 +1,12 @@
 ---
 name: harden-agent-permissions
 description: Audit and tighten what coding agents may do without asking. Covers Claude Code permissions in .claude/settings.json and settings.local.json, Codex approval and sandbox settings, VS Code and Copilot auto-approve, Gemini CLI, Cursor CLI and opencode. Use when the user asks to review or tighten agent permissions or set up a repo for agents, or when a rule looks broader than the task needs.
-allowed-tools: Read, Grep, Glob, Bash(nofly --version), Bash(nofly check:*), Bash(nofly secrets:*), Bash(npx -y @nofly/agent@0.3.52 check:*), Bash(npx -y @nofly/agent@0.3.52 secrets:*), Bash(git ls-files:*), Bash(git check-ignore:*), Bash(git log:*)
+allowed-tools: Read, Grep, Glob, Bash(nofly --version), Bash(nofly check:*), Bash(nofly secrets:*), Bash(npx -y @nofly/agent@0.3.62 check:*), Bash(npx -y @nofly/agent@0.3.62 secrets:*), Bash(git ls-files:*), Bash(git check-ignore:*), Bash(git log:*)
 ---
 
 # Harden agent permissions
 
-Call NoFly as `nofly` when `nofly --version` works. Otherwise use `npx -y @nofly/agent@0.3.52` in its place.
+Call NoFly as `nofly` when `nofly --version` works. Otherwise use `npx -y @nofly/agent@0.3.62` in its place.
 
 ## 1. Find the files
 

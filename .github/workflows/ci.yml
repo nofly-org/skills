@@ -22,4 +22,4 @@ jobs:
       - name: Manifests, pins and generated Gemini commands agree
         run: node scripts/build.mjs --check
       - name: NoFly checks this repo's own agent files
-        run: npx -y @nofly/agent@0.3.52 check .
+        run: npx -y @nofly/agent@0.3.62 check .
