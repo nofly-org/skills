@@ -1,0 +1,31 @@
+{
+  "name": "nofly",
+  "displayName": "NoFly",
+  "version": "0.1.1",
+  "description": "Vet MCP servers, skills, plugins and models before they run, check agent config changes, tighten agent permissions and pin MCP servers, using the open-source NoFly CLI.",
+  "author": {
+    "name": "NoFly",
+    "email": "hello@nofly.ai"
+  },
+  "homepage": "https://github.com/nofly-org/skills",
+  "repository": "https://github.com/nofly-org/skills",
+  "license": "Apache-2.0",
+  "logo": ".claude-plugin/icon.png",
+  "keywords": [
+    "security",
+    "mcp",
+    "skills",
+    "supply-chain",
+    "permissions",
+    "nofly"
+  ],
+  "category": "developer-tools",
+  "tags": [
+    "security",
+    "mcp",
+    "supply-chain"
+  ],
+  "skills": "./skills/",
+  "commands": [],
+  "mcpServers": "./mcp.json"
+}

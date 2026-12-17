@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "nofly": {
+      "command": "npx",
+      "args": ["-y", "@nofly/agent@0.3.62", "mcp", "serve"]
+    }
+  }
+}

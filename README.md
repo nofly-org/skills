@@ -26,7 +26,17 @@ All checks run on your machine. You don't need an account or an API key.
 gemini extensions install https://github.com/nofly-org/skills
 ```
 
-**Codex, GitHub Copilot, Cursor and other agents that read Agent Skills**
+**Cursor**
+
+The repo is also a Cursor plugin, with the skills and the MCP server. To load it before it is listed in the Cursor Marketplace, clone it into Cursor's local plugins folder and restart Cursor:
+
+```
+git clone https://github.com/nofly-org/skills ~/.cursor/plugins/local/nofly
+```
+
+The slash commands are not part of the Cursor plugin yet, because they use Claude Code's argument and tool syntax. Ask the agent to use a skill instead, for example "vet this MCP server with NoFly".
+
+**Codex, GitHub Copilot and other agents that read Agent Skills**
 
 ```
 npx skills add nofly-org/skills
@@ -62,7 +72,7 @@ These work in Claude Code and Gemini CLI.
 
 ### MCP server
 
-The plugin and the extension also start `nofly mcp serve`, so the agent can call NoFly in the middle of a task:
+The Claude Code plugin, the Cursor plugin and the Gemini extension also start `nofly mcp serve`, so the agent can call NoFly in the middle of a task:
 
 | Tool | What it does |
 | --- | --- |
@@ -72,6 +82,8 @@ The plugin and the extension also start `nofly mcp serve`, so the agent can call
 | `nofly_review_plan` | Looks for attack paths in a plan before the agent builds it |
 | `nofly_scan_models` | Finds the models the code loads. Looking them up in the NoFly Model Index needs a NoFly key |
 | `nofly_fix`, `nofly_explain` | AI fixes and explanations. These need a NoFly key |
+
+The tools that need a NoFly key work once you connect a [NoFly org](https://www.nofly.ai/?utm_source=github&utm_medium=readme&utm_campaign=skills&utm_content=key) with `nofly init`.
 
 ## What leaves your machine
 
@@ -83,7 +95,7 @@ The skills and commands pre-approve only commands that read and report: NoFly ch
 
 ## NoFly List
 
-Before you vet something by hand, look it up on the [NoFly List](https://app.nofly.ai/noflylist). It has security results for popular MCP servers, models and skills:
+Before you vet something by hand, look it up on the [NoFly List](https://app.nofly.ai/noflylist?utm_source=github&utm_medium=readme&utm_campaign=skills&utm_content=noflylist). It has security results for popular MCP servers, models and skills:
 
 - MCP servers: `https://app.nofly.ai/noflylist?kind=mcp&q=<name>`
 - Models: `https://app.nofly.ai/noflylist?kind=model&q=<owner/name>`
@@ -102,7 +114,7 @@ node scripts/set-version.mjs 0.3.53
 node scripts/build.mjs
 ```
 
-`set-version.mjs` also raises the plugin's patch version, so installed copies update. `build.mjs` regenerates the Gemini commands from the Claude commands and skills. `node scripts/build.mjs --check` fails if the pins, manifests or generated files disagree. CI runs it on every pull request.
+`set-version.mjs` also raises the plugin's patch version in every manifest, so installed copies update. `build.mjs` regenerates the Gemini commands from the Claude commands and skills. `node scripts/build.mjs --check` fails if the pins, manifests or generated files disagree. CI runs it on every pull request.
 
 ## Contributing
 
