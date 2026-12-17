@@ -73,6 +73,8 @@ The plugin and the extension also start `nofly mcp serve`, so the agent can call
 | `nofly_scan_models` | Finds the models the code loads. Looking them up in the NoFly Model Index needs a NoFly key |
 | `nofly_fix`, `nofly_explain` | AI fixes and explanations. These need a NoFly key |
 
+The tools that need a NoFly key work once you connect a [NoFly org](https://www.nofly.ai/?utm_source=github&utm_medium=readme&utm_campaign=skills&utm_content=key) with `nofly init`.
+
 ## What leaves your machine
 
 - Package lookups go to the npm registry, PyPI and [OSV](https://osv.dev), to catch known-malicious, deprecated and vulnerable packages.
@@ -83,7 +85,7 @@ The skills and commands pre-approve only commands that read and report: NoFly ch
 
 ## NoFly List
 
-Before you vet something by hand, look it up on the [NoFly List](https://app.nofly.ai/noflylist). It has security results for popular MCP servers, models and skills:
+Before you vet something by hand, look it up on the [NoFly List](https://app.nofly.ai/noflylist?utm_source=github&utm_medium=readme&utm_campaign=skills&utm_content=noflylist). It has security results for popular MCP servers, models and skills:
 
 - MCP servers: `https://app.nofly.ai/noflylist?kind=mcp&q=<name>`
 - Models: `https://app.nofly.ai/noflylist?kind=model&q=<owner/name>`
