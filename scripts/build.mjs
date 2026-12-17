@@ -34,9 +34,11 @@ for (const p of walk('').filter((f) => /\.(md|json|toml|mjs|yml)$/.test(f))) {
 const plugin = JSON.parse(read('.claude-plugin/plugin.json'));
 const market = JSON.parse(read('.claude-plugin/marketplace.json'));
 const gemini = JSON.parse(read('gemini-extension.json'));
+const cursor = JSON.parse(read('.cursor-plugin/plugin.json'));
 const entry = market.plugins.find((p) => p.name === plugin.name);
 if (!entry) errors.push('marketplace.json does not list the plugin');
-for (const [name, v] of [['marketplace.json', entry?.version], ['gemini-extension.json', gemini.version]]) if (v !== plugin.version) errors.push(`${name} version ${v} differs from plugin.json ${plugin.version}`);
+if (cursor.name !== plugin.name) errors.push(`.cursor-plugin/plugin.json name ${cursor.name} differs from plugin.json ${plugin.name}`);
+for (const [name, v] of [['marketplace.json', entry?.version], ['gemini-extension.json', gemini.version], ['.cursor-plugin/plugin.json', cursor.version]]) if (v !== plugin.version) errors.push(`${name} version ${v} differs from plugin.json ${plugin.version}`);
 
 const skills = {};
 for (const dir of readdirSync(join(root, 'skills'))) {

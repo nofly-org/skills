@@ -18,7 +18,7 @@ if (current !== next) {
   const plugin = JSON.parse(readFileSync(join(root, '.claude-plugin/plugin.json'), 'utf8'));
   const [major, minor, patch] = plugin.version.split('.').map(Number);
   const bumped = `${major}.${minor}.${patch + 1}`;
-  for (const f of ['.claude-plugin/plugin.json', '.claude-plugin/marketplace.json', 'gemini-extension.json']) {
+  for (const f of ['.claude-plugin/plugin.json', '.claude-plugin/marketplace.json', 'gemini-extension.json', '.cursor-plugin/plugin.json']) {
     const p = join(root, f);
     writeFileSync(p, readFileSync(p, 'utf8').replace(`"version": "${plugin.version}"`, `"version": "${bumped}"`));
   }

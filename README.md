@@ -26,7 +26,17 @@ All checks run on your machine. You don't need an account or an API key.
 gemini extensions install https://github.com/nofly-org/skills
 ```
 
-**Codex, GitHub Copilot, Cursor and other agents that read Agent Skills**
+**Cursor**
+
+The repo is also a Cursor plugin, with the skills and the MCP server. To load it before it is listed in the Cursor Marketplace, clone it into Cursor's local plugins folder and restart Cursor:
+
+```
+git clone https://github.com/nofly-org/skills ~/.cursor/plugins/local/nofly
+```
+
+The slash commands are not part of the Cursor plugin yet, because they use Claude Code's argument and tool syntax. Ask the agent to use a skill instead, for example "vet this MCP server with NoFly".
+
+**Codex, GitHub Copilot and other agents that read Agent Skills**
 
 ```
 npx skills add nofly-org/skills
@@ -62,7 +72,7 @@ These work in Claude Code and Gemini CLI.
 
 ### MCP server
 
-The plugin and the extension also start `nofly mcp serve`, so the agent can call NoFly in the middle of a task:
+The Claude Code plugin, the Cursor plugin and the Gemini extension also start `nofly mcp serve`, so the agent can call NoFly in the middle of a task:
 
 | Tool | What it does |
 | --- | --- |
@@ -104,7 +114,7 @@ node scripts/set-version.mjs 0.3.53
 node scripts/build.mjs
 ```
 
-`set-version.mjs` also raises the plugin's patch version, so installed copies update. `build.mjs` regenerates the Gemini commands from the Claude commands and skills. `node scripts/build.mjs --check` fails if the pins, manifests or generated files disagree. CI runs it on every pull request.
+`set-version.mjs` also raises the plugin's patch version in every manifest, so installed copies update. `build.mjs` regenerates the Gemini commands from the Claude commands and skills. `node scripts/build.mjs --check` fails if the pins, manifests or generated files disagree. CI runs it on every pull request.
 
 ## Contributing
 
